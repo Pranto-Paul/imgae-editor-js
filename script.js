@@ -3,6 +3,8 @@ const imageCanvas = document.getElementById("image-canvas");
 const imageInput = document.getElementById("image-input");
 const imagePlaceholder = document.querySelector(".placeholder");
 const canvasCtx = imageCanvas.getContext("2d");
+const resetButton = document.getElementById("reset-btn");
+const deleteButton = document.getElementById("delete-btn");
 
 const filters = {
   brightness: {
@@ -62,6 +64,8 @@ const filters = {
     unit: "%",
   },
 };
+let file = null;
+let img = null;
 
 function createFilters(name, units = "%", value, min, max) {
   const div = document.createElement("div");
@@ -95,15 +99,22 @@ Object.keys(filters).forEach((filterName) => {
 });
 
 imageInput.addEventListener("change", (e) => {
-  const file = e.target.files[0];
+  file = e.target.files[0];
   imagePlaceholder.style.display = "none";
   imageCanvas.classList.remove("hide");
 
-  const img = new Image();
+  img = new Image();
   img.src = URL.createObjectURL(file);
   img.onload = () => {
     imageCanvas.width = img.width;
     imageCanvas.height = img.height;
     canvasCtx.drawImage(img, 0, 0);
   };
+});
+
+resetButton.addEventListener("click", (e) => {
+  if (file) {
+    imagePlaceholder.style.display = "flex";
+    imageCanvas.classList.add("hide");
+  }
 });
