@@ -83,6 +83,11 @@ function createFilters(name, units = "%", value, min, max) {
   div.appendChild(p);
   div.appendChild(input);
 
+  input.addEventListener("input", (e) => {
+    filters[name].value = input.value;
+    applyFilters();
+  });
+
   return div;
 }
 
@@ -116,6 +121,8 @@ resetButton.addEventListener("click", (e) => {
   if (file) {
     imagePlaceholder.style.display = "flex";
     imageCanvas.classList.add("hide");
+    file = null;
+    img = null;
   }
 });
 
@@ -129,3 +136,20 @@ downloadButton.addEventListener("click", (e) => {
   link.click();
   document.body.removeChild(link);
 });
+
+function applyFilters() {
+  const filterString = `
+    brightness(${filters.brightness.value}${filters.brightness.unit})
+    contrast(${filters.contrast.value}%)
+    saturate(${filters.saturation.value}%)
+    hue-rotate(${filters.hueRotation.value}deg)
+    blur(${filters.blur.value}${filters.blur.unit})
+    grayscale(${filters.grayscale.value}${filters.grayscale.unit})
+    sepia(${filters.sepia.value}${filters.sepia.unit})
+    opacity(${filters.opacity.value}${filters.opacity.unit})
+    invert(${filters.invert.value}${filters.invert.unit})
+  `.trim();
+
+  canvasCtx.filter = filterString;
+  canvasCtx.drawImage(img, 0, 0);
+}
