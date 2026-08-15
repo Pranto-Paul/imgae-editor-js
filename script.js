@@ -4,7 +4,7 @@ const imageInput = document.getElementById("image-input");
 const imagePlaceholder = document.querySelector(".placeholder");
 const canvasCtx = imageCanvas.getContext("2d");
 const resetButton = document.getElementById("reset-btn");
-const deleteButton = document.getElementById("delete-btn");
+const downloadButton = document.getElementById("download-btn");
 
 const filters = {
   brightness: {
@@ -117,4 +117,15 @@ resetButton.addEventListener("click", (e) => {
     imagePlaceholder.style.display = "flex";
     imageCanvas.classList.add("hide");
   }
+});
+
+downloadButton.addEventListener("click", (e) => {
+  if (!img) return;
+  const dataURL = imageCanvas.toDataURL("image/png");
+  const link = document.createElement("a");
+  link.href = dataURL;
+  link.download = "edited-image.png";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 });
