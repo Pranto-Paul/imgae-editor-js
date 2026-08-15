@@ -1,0 +1,91 @@
+const filtersContainer = document.querySelector(".filters");
+
+const filters = {
+  brightness: {
+    value: 100,
+    min: 0,
+    max: 200,
+    unit: "%",
+  },
+  contrast: {
+    value: 100,
+    min: 0,
+    max: 200,
+  },
+  exposure: {
+    value: 100,
+    min: 0,
+    max: 200,
+  },
+  saturation: {
+    value: 100,
+    min: 0,
+    max: 200,
+  },
+  hueRotation: {
+    value: 0,
+    min: 0,
+    max: 360,
+  },
+  blur: {
+    value: 0,
+    min: 0,
+    max: 20,
+    unit: "px",
+  },
+  grayscale: {
+    value: 0,
+    min: 0,
+    max: 100,
+    unit: "%",
+  },
+  sepia: {
+    value: 0,
+    min: 0,
+    max: 100,
+    unit: "%",
+  },
+  opacity: {
+    value: 100,
+    min: 0,
+    max: 100,
+    unit: "%",
+  },
+  invert: {
+    value: 0,
+    min: 0,
+    max: 100,
+    unit: "%",
+  },
+};
+
+function createFilters(name, units = "%", value, min, max) {
+  const div = document.createElement("div");
+  div.classList.add("filter");
+  const input = document.createElement("input");
+  input.type = "range";
+  input.min = min;
+  input.max = max;
+  input.value = value;
+  input.id = name;
+
+  const p = document.createElement("p");
+  p.innerText = name.charAt(0).toUpperCase() + name.slice(1);
+
+  div.appendChild(p);
+  div.appendChild(input);
+
+  return div;
+}
+
+Object.keys(filters).forEach((filterName) => {
+  const currObj = filters[filterName];
+  const filterElem = createFilters(
+    filterName,
+    currObj.unit,
+    currObj.value,
+    currObj.min,
+    currObj.max,
+  );
+  filtersContainer.appendChild(filterElem);
+});
