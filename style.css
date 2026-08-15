@@ -41,7 +41,13 @@ main .left {
 
 main .right {
   flex: 1;
-  background-color: brown;
+  background-color: var(--bg-secondary-color);
+  border-radius: var(--border-radius-2xl);
+  padding: var(--padding-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-lg);
+  overflow-y: auto;
 }
 
 main .left .top {
@@ -88,4 +94,109 @@ main .left .bottom {
 #download-btn {
   background-color: var(--bg-sucess-color);
   color: var(--text-primary-color);
+}
+
+/* Filters styling */
+main .right h2 {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--text-primary-color);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: var(--padding-sm);
+  margin-bottom: var(--margin-sm);
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-md);
+}
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-sm);
+  padding: var(--padding-sm) 0;
+}
+
+.filter p {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary-color);
+  font-weight: 500;
+}
+
+/* Custom range/slider styles */
+.filter input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: var(--bg-primary-color);
+  border-radius: var(--border-radius-xl);
+  outline: none;
+  border: none;
+}
+
+/* Chrome, Safari, Opera, Edge */
+.filter input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-active-color);
+  cursor: pointer;
+  border: 2px solid var(--bg-secondary-color);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.filter input[type="range"]::-webkit-slider-thumb:hover {
+  background: var(--text-primary-color);
+  transform: scale(1.15);
+}
+
+.filter input[type="range"]::-webkit-slider-thumb:active {
+  background: var(--bg-active-color);
+  transform: scale(0.95);
+}
+
+/* Firefox */
+.filter input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-active-color);
+  cursor: pointer;
+  border: 2px solid var(--bg-secondary-color);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.filter input[type="range"]::-moz-range-thumb:hover {
+  background: var(--text-primary-color);
+  transform: scale(1.15);
+}
+
+.filter input[type="range"]::-moz-range-thumb:active {
+  background: var(--bg-active-color);
+  transform: scale(0.95);
+}
+
+/* Custom scrollbar for right sidebar */
+main .right::-webkit-scrollbar {
+  width: 6px;
+}
+
+main .right::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+main .right::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--border-radius-xl);
+}
+
+main .right::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
 }
