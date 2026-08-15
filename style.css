@@ -148,7 +148,9 @@ main .right h2 {
   cursor: pointer;
   border: 2px solid var(--bg-secondary-color);
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
-  transition: transform 0.1s ease, background-color 0.1s ease;
+  transition:
+    transform 0.1s ease,
+    background-color 0.1s ease;
 }
 
 .filter input[type="range"]::-webkit-slider-thumb:hover {
@@ -170,7 +172,9 @@ main .right h2 {
   cursor: pointer;
   border: 2px solid var(--bg-secondary-color);
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
-  transition: transform 0.1s ease, background-color 0.1s ease;
+  transition:
+    transform 0.1s ease,
+    background-color 0.1s ease;
 }
 
 .filter input[type="range"]::-moz-range-thumb:hover {
@@ -199,4 +203,14 @@ main .right::-webkit-scrollbar-thumb {
 
 main .right::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.3);
+}
+
+canvas {
+  background-color: brown;
+  max-width: 90%;
+  max-height: 90%;
+}
+
+.hide {
+  display: none;
 }

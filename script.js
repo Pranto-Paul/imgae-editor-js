@@ -1,4 +1,8 @@
 const filtersContainer = document.querySelector(".filters");
+const imageCanvas = document.getElementById("image-canvas");
+const imageInput = document.getElementById("image-input");
+const imagePlaceholder = document.querySelector(".placeholder");
+const canvasCtx = imageCanvas.getContext("2d");
 
 const filters = {
   brightness: {
@@ -88,4 +92,18 @@ Object.keys(filters).forEach((filterName) => {
     currObj.max,
   );
   filtersContainer.appendChild(filterElem);
+});
+
+imageInput.addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  imagePlaceholder.style.display = "none";
+  imageCanvas.classList.remove("hide");
+
+  const img = new Image();
+  img.src = URL.createObjectURL(file);
+  img.onload = () => {
+    imageCanvas.width = img.width;
+    imageCanvas.height = img.height;
+    canvasCtx.drawImage(img, 0, 0);
+  };
 });
